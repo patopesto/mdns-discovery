@@ -2,9 +2,9 @@ package table
 
 import (
 	"charm.land/bubbles/v2/key"
+	"gitlab.com/patopest/bubbly/table"
 
 	"gitlab.com/patopest/mdns-discovery/app/common"
-	"gitlab.com/patopest/mdns-discovery/app/table/table"
 )
 
 type KeyMap struct {

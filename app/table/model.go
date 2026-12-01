@@ -12,9 +12,9 @@ import (
 	"charm.land/bubbles/v2/viewport"
 	tea "charm.land/bubbletea/v2"
 	lg "charm.land/lipgloss/v2"
+	"gitlab.com/patopest/bubbly/table"
 
 	"gitlab.com/patopest/mdns-discovery/app/common"
-	"gitlab.com/patopest/mdns-discovery/app/table/table"
 	"gitlab.com/patopest/mdns-discovery/network"
 )
 

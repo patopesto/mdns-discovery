@@ -10,6 +10,7 @@ require (
 	github.com/hashicorp/mdns v1.0.6
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
+	gitlab.com/patopest/bubbly v0.0.0-20261201065354-3ce88cf84a4a
 	golang.org/x/text v0.37.0
 )
 
