@@ -17,6 +17,7 @@ tasks:
     cmds:
       - go build {{.LDFLAGS}} -o dist/mdns-discovery .
     sources:
+      - go.mod
       - ./*.go
       - ./**/*.go
 
@@ -68,6 +69,11 @@ tasks:
 
   update:
     desc: "Update dependencies"
+    vars:
+      MDNS_VERSION:
+        sh: go list -m github.com/patopesto/mdns@fix-ptr-responses | awk '{print $2}'
     cmds:
       - task: tidy
       - go get -u ./...
+      - go mod edit -replace=github.com/hashicorp/mdns=github.com/patopesto/mdns@{{.MDNS_VERSION}}
+      - task: tidy
