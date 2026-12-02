@@ -178,14 +178,9 @@ func (m *Model) IsFilterInputFocused() bool {
 
 // SetSize updates the table size
 func (m *Model) SetSize(width int, height int) {
-	m.table = m.table.WithTargetWidth(width).WithMinimumHeight(height)
+	m.table = m.table.WithSize(width, height)
 	m.viewport.SetWidth(width - (m.offsetX * 2))
 	m.viewport.SetHeight(height - (m.offsetY * 2))
-}
-
-// SetMinimumHeight sets the minimum height (for compatibility)
-func (m *Model) SetMinimumHeight(height int) {
-	m.table = m.table.WithMinimumHeight(height)
 }
 
 // Update handles messages

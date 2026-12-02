@@ -35,6 +35,18 @@ tasks:
       - task: run
         vars: { CLI_ARGS: '--fake {{ .CLI_ARGS }}'}
 
+  link:
+    desc: "Link local development dependencies"
+    cmds:
+      - go mod edit -replace=gitlab.com/patopest/bubbly=../bubbly
+      - task: tidy
+
+  unlink:
+    desc: "Unlink local development dependencies"
+    cmds:
+      - go mod edit -dropreplace=gitlab.com/patopest/bubbly
+      - task: tidy
+
   debug:
     desc: "Watch debug log file"
     cmd: tail -f debug.log
@@ -50,6 +62,7 @@ tasks:
   check:
     desc: "Clean, tidy and audit"
     cmds:
+      - task: unlink
       - task: fmt
       - task: vet
       - task: tidy

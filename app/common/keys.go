@@ -6,10 +6,8 @@ import (
 
 type KeyMap struct {
 	// navigation
-	Up    key.Binding
-	Down  key.Binding
-	Left  key.Binding
-	Right key.Binding
+	Up   key.Binding
+	Down key.Binding
 
 	// sorting (table)
 	Sort         key.Binding // fake key only for description purposes (in help)
@@ -44,14 +42,6 @@ var DefaultKeyMap = KeyMap{
 	Down: key.NewBinding(
 		key.WithKeys("down", "j"),
 		key.WithHelp("↓/j", "move down"),
-	),
-	Left: key.NewBinding(
-		key.WithKeys("left", "h"),
-		key.WithHelp("←/h", "move left"),
-	),
-	Right: key.NewBinding(
-		key.WithKeys("right", "l"),
-		key.WithHelp("→/l", "move right"),
 	),
 
 	// sorting (table)

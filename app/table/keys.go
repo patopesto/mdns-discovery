@@ -59,10 +59,8 @@ func (m Model) FullHelp() [][]key.Binding {
 
 var TableKeyMap = KeyMap{
 	KeyMap: table.KeyMap{
-		Up:    common.DefaultKeyMap.Up,
-		Down:  common.DefaultKeyMap.Down,
-		Left:  common.DefaultKeyMap.Left,
-		Right: common.DefaultKeyMap.Right,
+		Up:   common.DefaultKeyMap.Up,
+		Down: common.DefaultKeyMap.Down,
 
 		Filter:      common.DefaultKeyMap.Filter,
 		FilterBlur:  common.DefaultKeyMap.FilterBlur,
