@@ -277,9 +277,13 @@ func (m *Model) renderSelectedRow() string {
 			if len(infos) > 1 {
 				parsed := []string{""}
 				for _, info := range infos {
-					split := strings.Split(info, "=")
-					subkey := s.Viewport.Label.Foreground(s.Color.Bottom).Render(split[0] + ":")
-					subval := s.Viewport.Value.Render(split[1])
+					k, v, ok := strings.Cut(info, "=")
+					if !ok {
+						parsed = append(parsed, s.Viewport.Value.Render(info))
+						continue
+					}
+					subkey := s.Viewport.Label.Foreground(s.Color.Bottom).Render(k + ":")
+					subval := s.Viewport.Value.Render(v)
 					subline := lg.JoinHorizontal(lg.Left, subkey, subval)
 					parsed = append(parsed, subline)
 				}
@@ -352,8 +356,8 @@ func parseServiceName(name string) (instance, service, protocol, domain string) 
 		parts := strings.Split(name, ".")
 		if len(parts) >= 4 {
 			return unescapeString(parts[0]),
-				unescapeString(parts[1][1:]),
-				unescapeString(parts[2][1:]),
+				unescapeString(strings.TrimPrefix(parts[1], "_")),
+				unescapeString(strings.TrimPrefix(parts[2], "_")),
 				parts[3]
 		}
 		return unescapeString(name), "", "", ""
@@ -367,8 +371,8 @@ func parseServiceName(name string) (instance, service, protocol, domain string) 
 	parts := strings.Split(rest, ".")
 
 	if len(parts) >= 3 {
-		service = unescapeString(parts[0][1:])  // Remove leading underscore
-		protocol = unescapeString(parts[1][1:]) // Remove leading underscore
+		service = unescapeString(strings.TrimPrefix(parts[0], "_"))
+		protocol = unescapeString(strings.TrimPrefix(parts[1], "_"))
 		domain = parts[2]
 	}
 
